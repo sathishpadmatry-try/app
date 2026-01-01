@@ -75,6 +75,18 @@ const App: React.FC = () => {
     return <Login onLogin={handleLogin} />;
   }
 
+  if (loading || !company) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-indigo-900">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-white mx-auto mb-4"></div>
+          <p className="text-white text-xl font-bold">Loading BharatPOS...</p>
+          <p className="text-indigo-200 text-sm mt-2">Connecting to database</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-screen bg-gray-100 overflow-hidden">
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} role={currentUser.role} />
