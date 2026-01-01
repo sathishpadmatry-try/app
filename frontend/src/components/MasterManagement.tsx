@@ -13,7 +13,7 @@ import {
   UserMaster,
   UserRole
 } from '../types';
-import { apiService } from '../api';
+import { hybridStorage } from '../hybridStorage';
 
 interface MasterManagementProps {
   company: CompanyMaster; setCompany: (c: CompanyMaster) => void;
