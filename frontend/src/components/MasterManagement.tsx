@@ -101,7 +101,7 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     return currentList.some(item => item.code === code);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!formData.name && activeSubTab !== 'company' && activeSubTab !== 'hsn') return alert("Name is required");
     if (activeSubTab === 'hsn' && !formData.hsnNumber) return alert("HSN Number is required");
     if (activeSubTab === 'users') {
@@ -126,23 +126,29 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
       return;
     }
 
-    let nextList: any[] = [];
-    if (activeSubTab === 'modes') {
-      nextList = editingId ? modes.map(m => m.code === editingId ? formData : m) : [...modes, formData];
-      setModes(nextList); MockDB.saveModes(nextList);
-    } else if (activeSubTab === 'groups') {
-      nextList = editingId ? groups.map(g => g.code === editingId ? formData : g) : [...groups, formData];
-      setGroups(nextList); MockDB.saveGroups(nextList);
-    } else if (activeSubTab === 'hsn') {
-      nextList = editingId ? hsnList.map(h => h.code === editingId ? formData : h) : [...hsnList, formData];
-      setHsnList(nextList); MockDB.saveHSN(nextList);
-    } else if (activeSubTab === 'waiters') {
-      nextList = editingId ? waiters.map(w => w.code === editingId ? formData : w) : [...waiters, formData];
-      setWaiters(nextList); MockDB.saveWaiters(nextList);
-    } else if (activeSubTab === 'captains') {
-      nextList = editingId ? captains.map(c => c.code === editingId ? formData : c) : [...captains, formData];
-      setCaptains(nextList); MockDB.saveCaptains(nextList);
-    } else if (activeSubTab === 'users') {
+    try {
+      let nextList: any[] = [];
+      if (activeSubTab === 'modes') {
+        nextList = editingId ? modes.map(m => m.code === editingId ? formData : m) : [...modes, formData];
+        setModes(nextList); 
+        await apiService.saveModes(nextList);
+      } else if (activeSubTab === 'groups') {
+        nextList = editingId ? groups.map(g => g.code === editingId ? formData : g) : [...groups, formData];
+        setGroups(nextList); 
+        await apiService.saveGroups(nextList);
+      } else if (activeSubTab === 'hsn') {
+        nextList = editingId ? hsnList.map(h => h.code === editingId ? formData : h) : [...hsnList, formData];
+        setHsnList(nextList); 
+        await apiService.saveHSN(nextList);
+      } else if (activeSubTab === 'waiters') {
+        nextList = editingId ? waiters.map(w => w.code === editingId ? formData : w) : [...waiters, formData];
+        setWaiters(nextList); 
+        await apiService.saveWaiters(nextList);
+      } else if (activeSubTab === 'captains') {
+        nextList = editingId ? captains.map(c => c.code === editingId ? formData : c) : [...captains, formData];
+        setCaptains(nextList); 
+        await apiService.saveCaptains(nextList);
+      } else if (activeSubTab === 'users') {
       nextList = editingId ? users.map(u => u.code === editingId ? formData : u) : [...users, formData];
       setUsers(nextList); MockDB.saveUsers(nextList);
     } else if (activeSubTab === 'tables') {
