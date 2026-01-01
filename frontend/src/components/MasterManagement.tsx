@@ -154,6 +154,7 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     else if (activeSubTab === 'hsn') { const next = hsnList.filter(h => h.code !== editingId); setHsnList(next); MockDB.saveHSN(next); resetForm(next); }
     else if (activeSubTab === 'waiters') { const next = waiters.filter(w => w.code !== editingId); setWaiters(next); MockDB.saveWaiters(next); resetForm(next); }
     else if (activeSubTab === 'captains') { const next = captains.filter(c => c.code !== editingId); setCaptains(next); MockDB.saveCaptains(next); resetForm(next); }
+    else if (activeSubTab === 'users') { const next = users.filter(u => u.code !== editingId); setUsers(next); MockDB.saveUsers(next); resetForm(next); }
     else if (activeSubTab === 'tables') { const next = tables.filter(t => t.code !== editingId); setTables(next); MockDB.saveTables(next); resetForm(next); }
     else if (activeSubTab === 'kitchens') { const next = kitchens.filter(k => k.code !== editingId); setKitchens(next); MockDB.saveKitchens(next); resetForm(next); }
     else if (activeSubTab === 'items') { const next = items.filter(i => i.code !== editingId); setItems(next); MockDB.saveItems(next); resetForm(next); }
