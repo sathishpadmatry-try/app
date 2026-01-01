@@ -12,7 +12,7 @@ import {
   HSNMaster
 } from '../types';
 import ThermalPrintPreview from './ThermalPrintPreview';
-import { MockDB } from '../db';
+import { apiService } from '../api';
 
 interface BillingScreenProps {
   items: ItemMaster[];
