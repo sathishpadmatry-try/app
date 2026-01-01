@@ -68,9 +68,10 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
           <button 
             type="submit"
-            className="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 shadow-lg transition-all active:scale-95"
+            disabled={loading}
+            className="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 shadow-lg transition-all active:scale-95 disabled:opacity-50"
           >
-            Access System
+            {loading ? 'Logging in...' : 'Access System'}
           </button>
         </form>
 
