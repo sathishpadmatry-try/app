@@ -524,6 +524,8 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
                     <div className="col-span-4 p-2 border-r border-black">Group</div>
                  ) : activeSubTab === 'hsn' ? (
                     <div className="col-span-4 p-2 border-r border-black">GST Value</div>
+                 ) : activeSubTab === 'users' ? (
+                    <div className="col-span-4 p-2 border-r border-black">Username / Role</div>
                  ) : activeSubTab === 'waiters' || activeSubTab === 'captains' ? (
                     <div className="col-span-4 p-2 border-r border-black">Phone</div>
                  ) : activeSubTab === 'tables' ? (
