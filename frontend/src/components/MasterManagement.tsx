@@ -206,6 +206,7 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
           { id: 'tables', label: 'tables' },
           { id: 'waiters', label: 'waiters' },
           { id: 'captains', label: 'captains' },
+          { id: 'users', label: 'User Master' },
           { id: 'kitchens', label: 'kitchens' },
           { id: 'modes', label: 'modes' },
           { id: 'company', label: 'company' }
