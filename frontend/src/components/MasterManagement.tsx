@@ -38,10 +38,10 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     const loadData = async () => {
       try {
         const [captainsData, groupsData, hsnData, usersData] = await Promise.all([
-          apiService.getCaptains(),
-          apiService.getGroups(),
-          apiService.getHSN(),
-          apiService.getUsers()
+          hybridStorage.getCaptains(),
+          hybridStorage.getGroups(),
+          hybridStorage.getHSN(),
+          hybridStorage.getUsers()
         ]);
         setCaptains(captainsData);
         setGroups(groupsData);
