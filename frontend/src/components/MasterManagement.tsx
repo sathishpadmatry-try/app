@@ -413,6 +413,41 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
                   </div>
                 )}
 
+                {activeSubTab === 'users' && (
+                  <>
+                    <div className="flex items-center gap-4">
+                      <label className="w-24 text-sm font-bold text-gray-700">Username</label>
+                      <input 
+                        type="text" 
+                        value={formData.username || ''} 
+                        onChange={e => setFormData({...formData, username: e.target.value.toUpperCase()})}
+                        className="flex-1 p-2 border border-gray-400 bg-blue-50 outline-none focus:bg-yellow-50 uppercase font-bold"
+                      />
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <label className="w-24 text-sm font-bold text-gray-700">Password</label>
+                      <input 
+                        type="text" 
+                        value={formData.password || ''} 
+                        onChange={e => setFormData({...formData, password: e.target.value})}
+                        className="flex-1 p-2 border border-gray-400 bg-white outline-none focus:bg-yellow-50"
+                      />
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <label className="w-24 text-sm font-bold text-gray-700">Role</label>
+                      <select 
+                        value={formData.role || UserRole.CASHIER} 
+                        onChange={e => setFormData({...formData, role: e.target.value as UserRole})} 
+                        className="flex-1 p-2 border border-gray-400 bg-indigo-50 outline-none focus:bg-yellow-50 uppercase font-bold text-indigo-800"
+                      >
+                        {Object.values(UserRole).map(role => (
+                          <option key={role} value={role}>{role}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </>
+                )}
+
                 {activeSubTab === 'tables' && (
                   <div className="flex items-center gap-4">
                     <label className="w-24 text-sm font-bold text-gray-700">Mode</label>
