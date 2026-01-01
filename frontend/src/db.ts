@@ -171,6 +171,12 @@ export const MockDB = {
   },
   saveCaptains: (data: CaptainMaster[]) => localStorage.setItem(STORAGE_KEYS.CAPTAINS, JSON.stringify(data)),
 
+  getUsers: (): UserMaster[] => {
+    const data = localStorage.getItem(STORAGE_KEYS.USERS);
+    return data ? JSON.parse(data) : defaultUsers;
+  },
+  saveUsers: (data: UserMaster[]) => localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(data)),
+
   getOrders: (): Order[] => {
     const data = localStorage.getItem(STORAGE_KEYS.ORDERS);
     return data ? JSON.parse(data) : [];
