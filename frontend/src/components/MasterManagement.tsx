@@ -131,45 +131,45 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
       if (activeSubTab === 'modes') {
         nextList = editingId ? modes.map(m => m.code === editingId ? formData : m) : [...modes, formData];
         setModes(nextList); 
-        await apiService.saveModes(nextList);
+        await hybridStorage.saveModes(nextList);
       } else if (activeSubTab === 'groups') {
         nextList = editingId ? groups.map(g => g.code === editingId ? formData : g) : [...groups, formData];
         setGroups(nextList); 
-        await apiService.saveGroups(nextList);
+        await hybridStorage.saveGroups(nextList);
       } else if (activeSubTab === 'hsn') {
         nextList = editingId ? hsnList.map(h => h.code === editingId ? formData : h) : [...hsnList, formData];
         setHsnList(nextList); 
-        await apiService.saveHSN(nextList);
+        await hybridStorage.saveHSN(nextList);
       } else if (activeSubTab === 'waiters') {
         nextList = editingId ? waiters.map(w => w.code === editingId ? formData : w) : [...waiters, formData];
         setWaiters(nextList); 
-        await apiService.saveWaiters(nextList);
+        await hybridStorage.saveWaiters(nextList);
       } else if (activeSubTab === 'captains') {
         nextList = editingId ? captains.map(c => c.code === editingId ? formData : c) : [...captains, formData];
         setCaptains(nextList); 
-        await apiService.saveCaptains(nextList);
+        await hybridStorage.saveCaptains(nextList);
       } else if (activeSubTab === 'users') {
         nextList = editingId ? users.map(u => u.code === editingId ? formData : u) : [...users, formData];
         setUsers(nextList); 
-        await apiService.saveUsers(nextList);
+        await hybridStorage.saveUsers(nextList);
       } else if (activeSubTab === 'tables') {
         nextList = editingId ? tables.map(t => t.code === editingId ? formData : t) : [...tables, formData];
         setTables(nextList); 
-        await apiService.saveTables(nextList);
+        await hybridStorage.saveTables(nextList);
       } else if (activeSubTab === 'kitchens') {
         nextList = editingId ? kitchens.map(k => k.code === editingId ? formData : k) : [...kitchens, formData];
         setKitchens(nextList); 
-        await apiService.saveKitchens(nextList);
+        await hybridStorage.saveKitchens(nextList);
       } else if (activeSubTab === 'items') {
         // If saving an item, derive the gstRate from the selected HSN if possible
         const selectedHsn = hsnList.find(h => h.code === formData.hsnCode);
         const finalItem = { ...formData, gstRate: selectedHsn ? selectedHsn.gstValue : (formData.gstRate || 0) };
         nextList = editingId ? items.map(i => i.code === editingId ? finalItem : i) : [...items, finalItem];
         setItems(nextList); 
-        await apiService.saveItems(nextList);
+        await hybridStorage.saveItems(nextList);
       } else if (activeSubTab === 'company') {
         setCompany(formData); 
-        await apiService.saveCompany(formData);
+        await hybridStorage.saveCompany(formData);
         nextList = [formData];
       }
       
@@ -189,55 +189,55 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
       if (activeSubTab === 'modes') { 
         const next = modes.filter(m => m.code !== editingId); 
         setModes(next); 
-        await apiService.saveModes(next); 
+        await hybridStorage.saveModes(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'groups') { 
         const next = groups.filter(g => g.code !== editingId); 
         setGroups(next); 
-        await apiService.saveGroups(next); 
+        await hybridStorage.saveGroups(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'hsn') { 
         const next = hsnList.filter(h => h.code !== editingId); 
         setHsnList(next); 
-        await apiService.saveHSN(next); 
+        await hybridStorage.saveHSN(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'waiters') { 
         const next = waiters.filter(w => w.code !== editingId); 
         setWaiters(next); 
-        await apiService.saveWaiters(next); 
+        await hybridStorage.saveWaiters(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'captains') { 
         const next = captains.filter(c => c.code !== editingId); 
         setCaptains(next); 
-        await apiService.saveCaptains(next); 
+        await hybridStorage.saveCaptains(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'users') { 
         const next = users.filter(u => u.code !== editingId); 
         setUsers(next); 
-        await apiService.saveUsers(next); 
+        await hybridStorage.saveUsers(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'tables') { 
         const next = tables.filter(t => t.code !== editingId); 
         setTables(next); 
-        await apiService.saveTables(next); 
+        await hybridStorage.saveTables(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'kitchens') { 
         const next = kitchens.filter(k => k.code !== editingId); 
         setKitchens(next); 
-        await apiService.saveKitchens(next); 
+        await hybridStorage.saveKitchens(next); 
         resetForm(next); 
       }
       else if (activeSubTab === 'items') { 
         const next = items.filter(i => i.code !== editingId); 
         setItems(next); 
-        await apiService.saveItems(next); 
+        await hybridStorage.saveItems(next); 
         resetForm(next); 
       }
       alert("Record Deleted Successfully!");
