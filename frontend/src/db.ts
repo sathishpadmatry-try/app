@@ -1,5 +1,5 @@
 
-import { CompanyMaster, ModeMaster, GroupMaster, KitchenMaster, ItemMaster, TableMaster, WaiterMaster, CaptainMaster, Order, HSNMaster } from './types';
+import { CompanyMaster, ModeMaster, GroupMaster, KitchenMaster, ItemMaster, TableMaster, WaiterMaster, CaptainMaster, Order, HSNMaster, UserMaster, UserRole } from './types';
 
 const STORAGE_KEYS = {
   COMPANY: 'pos_company',
@@ -11,7 +11,8 @@ const STORAGE_KEYS = {
   WAITERS: 'pos_waiters',
   CAPTAINS: 'pos_captains',
   ORDERS: 'pos_orders',
-  HSN: 'pos_hsn'
+  HSN: 'pos_hsn',
+  USERS: 'pos_users'
 };
 
 const defaultCompany: CompanyMaster = {
