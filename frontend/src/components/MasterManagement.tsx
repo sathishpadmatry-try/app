@@ -9,7 +9,9 @@ import {
   ModeMaster,
   CaptainMaster,
   GroupMaster,
-  HSNMaster
+  HSNMaster,
+  UserMaster,
+  UserRole
 } from '../types';
 import { MockDB } from '../db';
 
@@ -25,10 +27,11 @@ interface MasterManagementProps {
 const MasterManagement: React.FC<MasterManagementProps> = ({ 
   company, setCompany, items, setItems, tables, setTables, waiters, setWaiters, kitchens, setKitchens, modes, setModes 
 }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'items' | 'tables' | 'waiters' | 'captains' | 'kitchens' | 'modes' | 'groups' | 'company' | 'hsn'>('items');
+  const [activeSubTab, setActiveSubTab] = useState<'items' | 'tables' | 'waiters' | 'captains' | 'kitchens' | 'modes' | 'groups' | 'company' | 'hsn' | 'users'>('items');
   const [captains, setCaptains] = useState<CaptainMaster[]>(MockDB.getCaptains());
   const [groups, setGroups] = useState<GroupMaster[]>(MockDB.getGroups());
   const [hsnList, setHsnList] = useState<HSNMaster[]>(MockDB.getHSN());
+  const [users, setUsers] = useState<UserMaster[]>(MockDB.getUsers());
   
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<any>({});
