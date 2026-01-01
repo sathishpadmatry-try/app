@@ -149,25 +149,36 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
         setCaptains(nextList); 
         await apiService.saveCaptains(nextList);
       } else if (activeSubTab === 'users') {
-      nextList = editingId ? users.map(u => u.code === editingId ? formData : u) : [...users, formData];
-      setUsers(nextList); MockDB.saveUsers(nextList);
-    } else if (activeSubTab === 'tables') {
-      nextList = editingId ? tables.map(t => t.code === editingId ? formData : t) : [...tables, formData];
-      setTables(nextList); MockDB.saveTables(nextList);
-    } else if (activeSubTab === 'kitchens') {
-      nextList = editingId ? kitchens.map(k => k.code === editingId ? formData : k) : [...kitchens, formData];
-      setKitchens(nextList); MockDB.saveKitchens(nextList);
-    } else if (activeSubTab === 'items') {
-      // If saving an item, derive the gstRate from the selected HSN if possible
-      const selectedHsn = hsnList.find(h => h.code === formData.hsnCode);
-      const finalItem = { ...formData, gstRate: selectedHsn ? selectedHsn.gstValue : (formData.gstRate || 0) };
-      nextList = editingId ? items.map(i => i.code === editingId ? finalItem : i) : [...items, finalItem];
-      setItems(nextList); MockDB.saveItems(nextList);
-    } else if (activeSubTab === 'company') {
-      setCompany(formData); MockDB.saveCompany(formData);
-      nextList = [formData];
+        nextList = editingId ? users.map(u => u.code === editingId ? formData : u) : [...users, formData];
+        setUsers(nextList); 
+        await apiService.saveUsers(nextList);
+      } else if (activeSubTab === 'tables') {
+        nextList = editingId ? tables.map(t => t.code === editingId ? formData : t) : [...tables, formData];
+        setTables(nextList); 
+        await apiService.saveTables(nextList);
+      } else if (activeSubTab === 'kitchens') {
+        nextList = editingId ? kitchens.map(k => k.code === editingId ? formData : k) : [...kitchens, formData];
+        setKitchens(nextList); 
+        await apiService.saveKitchens(nextList);
+      } else if (activeSubTab === 'items') {
+        // If saving an item, derive the gstRate from the selected HSN if possible
+        const selectedHsn = hsnList.find(h => h.code === formData.hsnCode);
+        const finalItem = { ...formData, gstRate: selectedHsn ? selectedHsn.gstValue : (formData.gstRate || 0) };
+        nextList = editingId ? items.map(i => i.code === editingId ? finalItem : i) : [...items, finalItem];
+        setItems(nextList); 
+        await apiService.saveItems(nextList);
+      } else if (activeSubTab === 'company') {
+        setCompany(formData); 
+        await apiService.saveCompany(formData);
+        nextList = [formData];
+      }
+      
+      resetForm(nextList);
+    } catch (error) {
+      console.error('Failed to save data:', error);
+      alert('Failed to save. Please try again.');
     }
-    
+  };
     alert("Record Saved Successfully!");
     resetForm(nextList); 
   };
