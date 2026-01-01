@@ -67,6 +67,11 @@ const defaultCaptains: CaptainMaster[] = [
   { code: '1', name: 'Suresh Raina', phone: '9876543212', username: 'suresh', password: '123', status: true }
 ];
 
+const defaultUsers: UserMaster[] = [
+  { code: '1', name: 'Administrator', username: 'admin', password: 'nssoft', role: UserRole.ADMIN, status: true },
+  { code: '2', name: 'Cashier User', username: 'cashier', password: 'cash123', role: UserRole.CASHIER, status: true }
+];
+
 export const MockDB = {
   getAllData: () => {
     return {
