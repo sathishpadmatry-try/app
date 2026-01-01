@@ -11,7 +11,8 @@ import {
   ModeMaster,
   GroupMaster
 } from './types';
-import { apiService } from './api';
+import { hybridStorage } from './hybridStorage';
+import { syncManager } from './syncManager';
 import BillingScreen from './components/BillingScreen';
 import MasterManagement from './components/MasterManagement';
 import ReportsDashboard from './components/ReportsDashboard';
@@ -26,17 +27,18 @@ const App: React.FC = () => {
   const [items, setItems] = useState<ItemMaster[]>([]);
   const [tables, setTables] = useState<TableMaster[]>([]);
   const [waiters, setWaiters] = useState<WaiterMaster[]>([]);
-  const [kitchens, setKitchens] = useState<KitchenMaster[]>([]);
+  const [kitchens, setKitchenMaster[]>([]);
   const [modes, setModes] = useState<ModeMaster[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
 
-  // Load all data from API on startup
+  // Load all data from hybrid storage on startup
   useEffect(() => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const data = await apiService.getAllData();
+        const data = await hybridStorage.getAllData();
         setCompany(data.company);
         setItems(data.items);
         setTables(data.tables);
@@ -46,12 +48,26 @@ const App: React.FC = () => {
         setOrders(data.orders);
       } catch (error) {
         console.error('Failed to load data:', error);
-        alert('Failed to connect to server. Please check your connection.');
       } finally {
         setLoading(false);
       }
     };
     loadData();
+
+    // Monitor online/offline status
+    const handleOnline = () => {
+      setIsOnline(true);
+      syncManager.syncPendingOperations();
+    };
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
 
   useEffect(() => {
