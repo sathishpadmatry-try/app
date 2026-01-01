@@ -84,7 +84,8 @@ export const MockDB = {
       waiters: MockDB.getWaiters(),
       captains: MockDB.getCaptains(),
       orders: MockDB.getOrders(),
-      hsn: MockDB.getHSN()
+      hsn: MockDB.getHSN(),
+      users: MockDB.getUsers()
     };
   },
   
