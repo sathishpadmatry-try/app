@@ -1,0 +1,8 @@
+{
+  "name": "BharatPOS Billing & KOT final without hsn code report",
+  "description": "A comprehensive restaurant management system featuring multi-mode billing (A/C, Non-A/C, Parcel), automated KOT management, thermal printer simulation, and detailed GST-compliant reporting.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
