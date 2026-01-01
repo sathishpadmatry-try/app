@@ -27,7 +27,7 @@ const App: React.FC = () => {
   const [items, setItems] = useState<ItemMaster[]>([]);
   const [tables, setTables] = useState<TableMaster[]>([]);
   const [waiters, setWaiters] = useState<WaiterMaster[]>([]);
-  const [kitchens, setKitchenMaster[]>([]);
+  const [kitchens, setKitchens] = useState<KitchenMaster[]>([]);
   const [modes, setModes] = useState<ModeMaster[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
