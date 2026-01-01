@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { UserRole } from '../types';
-import { apiService } from '../api';
+import { MockDB } from '../db';
 
 interface LoginProps {
   onLogin: (user: { name: string; role: UserRole }) => void;
@@ -10,22 +10,20 @@ interface LoginProps {
 const Login: React.FC<LoginProps> = ({ onLogin }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!username) return alert('Please enter username');
     if (!password) return alert('Please enter password');
     
-    setLoading(true);
-    try {
-      // Authenticate user via API
-      const response = await apiService.login(username, password);
-      onLogin({ name: response.name, role: response.role as UserRole });
-    } catch (error: any) {
-      alert(error.message || 'Invalid username or password!');
-    } finally {
-      setLoading(false);
+    // Authenticate user
+    const users = MockDB.getUsers();
+    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password && u.status);
+    
+    if (user) {
+      onLogin({ name: user.name, role: user.role });
+    } else {
+      alert('Invalid username or password!');
     }
   };
 
