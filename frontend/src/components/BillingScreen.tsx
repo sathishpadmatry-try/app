@@ -101,30 +101,41 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
       return;
     }
     
-    const table = tables.find(t => t.code === selectedTableCode);
-    const existingOrders = MockDB.getOrders();
-    const activeOrder = existingOrders.find((o: Order) => o.tableCode === selectedTableCode && o.status === 'Open');
+    const loadOrder = async () => {
+      const table = tables.find(t => t.code === selectedTableCode);
+      try {
+        const existingOrders = await apiService.getOrders();
+        const activeOrder = existingOrders.find((o: Order) => o.tableCode === selectedTableCode && o.status === 'Open');
 
-    if (activeOrder) {
-      setCurrentOrder(activeOrder);
-      setSelectedWaiterCode(activeOrder.waiterCode);
-    } else {
-      setCurrentOrder({
-        id: `ORD-${Date.now()}`,
-        billNo: MockDB.getNextBillNo(),
-        dailyNo: MockDB.getNextDailyNo(),
-        tableCode: selectedTableCode,
-        waiterCode: '',
-        modeCode: table?.modeCode || '1',
-        items: [],
-        status: 'Open',
-        createdAt: Date.now(),
-        totalAmount: 0,
-        taxAmount: 0,
-        roundOff: 0
-      });
-      setSelectedWaiterCode('');
-    }
+        if (activeOrder) {
+          setCurrentOrder(activeOrder);
+          setSelectedWaiterCode(activeOrder.waiterCode);
+        } else {
+          const nextBillNo = await apiService.getNextBillNo();
+          const nextDailyNo = await apiService.getNextDailyNo();
+          setCurrentOrder({
+            id: `ORD-${Date.now()}`,
+            billNo: nextBillNo,
+            dailyNo: nextDailyNo,
+            tableCode: selectedTableCode,
+            waiterCode: '',
+            modeCode: table?.modeCode || '1',
+            items: [],
+            status: 'Open',
+            createdAt: Date.now(),
+            totalAmount: 0,
+            taxAmount: 0,
+            roundOff: 0
+          });
+          setSelectedWaiterCode('');
+        }
+      } catch (error) {
+        console.error('Failed to load order:', error);
+        alert('Failed to load order data');
+      }
+    };
+    
+    loadOrder();
   }, [selectedTableCode, tables]);
 
   const calculateTotals = (items: OrderItem[]) => {
