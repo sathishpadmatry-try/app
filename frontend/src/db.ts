@@ -114,6 +114,7 @@ export const MockDB = {
     if (data.captains) localStorage.setItem(STORAGE_KEYS.CAPTAINS, JSON.stringify(data.captains));
     if (data.orders) localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(data.orders));
     if (data.hsn) localStorage.setItem(STORAGE_KEYS.HSN, JSON.stringify(data.hsn));
+    if (data.users) localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(data.users));
   },
 
   getCompany: (): CompanyMaster => {
