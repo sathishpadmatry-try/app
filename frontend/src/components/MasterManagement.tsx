@@ -13,7 +13,7 @@ import {
   UserMaster,
   UserRole
 } from '../types';
-import { MockDB } from '../db';
+import { apiService } from '../api';
 
 interface MasterManagementProps {
   company: CompanyMaster; setCompany: (c: CompanyMaster) => void;
@@ -28,10 +28,31 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
   company, setCompany, items, setItems, tables, setTables, waiters, setWaiters, kitchens, setKitchens, modes, setModes 
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<'items' | 'tables' | 'waiters' | 'captains' | 'kitchens' | 'modes' | 'groups' | 'company' | 'hsn' | 'users'>('items');
-  const [captains, setCaptains] = useState<CaptainMaster[]>(MockDB.getCaptains());
-  const [groups, setGroups] = useState<GroupMaster[]>(MockDB.getGroups());
-  const [hsnList, setHsnList] = useState<HSNMaster[]>(MockDB.getHSN());
-  const [users, setUsers] = useState<UserMaster[]>(MockDB.getUsers());
+  const [captains, setCaptains] = useState<CaptainMaster[]>([]);
+  const [groups, setGroups] = useState<GroupMaster[]>([]);
+  const [hsnList, setHsnList] = useState<HSNMaster[]>([]);
+  const [users, setUsers] = useState<UserMaster[]>([]);
+  
+  // Load additional data on mount
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [captainsData, groupsData, hsnData, usersData] = await Promise.all([
+          apiService.getCaptains(),
+          apiService.getGroups(),
+          apiService.getHSN(),
+          apiService.getUsers()
+        ]);
+        setCaptains(captainsData);
+        setGroups(groupsData);
+        setHsnList(hsnData);
+        setUsers(usersData);
+      } catch (error) {
+        console.error('Failed to load master data:', error);
+      }
+    };
+    loadData();
+  }, []);
   
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<any>({});
