@@ -32,7 +32,7 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
   const [waiterSearchTerm, setWaiterSearchTerm] = useState<string>('');
   const [currentOrder, setCurrentOrder] = useState<Order | null>(null);
   const [runningOrders, setRunningOrders] = useState<Order[]>([]);
-  const [hsnList, setHsnList] = useState<HSNMaster[]>(MockDB.getHSN());
+  const [hsnList, setHsnList] = useState<HSNMaster[]>([]);
   
   const [itemCodeSearch, setItemCodeSearch] = useState('');
   const [itemNameSearch, setItemNameSearch] = useState('');
@@ -52,12 +52,40 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
   useEffect(() => {
     tableRef.current?.focus();
     refreshRunningOrders();
+    loadHSN();
   }, []);
 
-  const refreshRunningOrders = () => {
-    const allOrders = MockDB.getOrders();
-    const active = allOrders.filter((o: Order) => o.status === 'Open');
-    setRunningOrders(active);
+  const loadHSN = async () => {
+    try {
+      const hsn = await apiService.getHSN();
+      setHsnList(hsn);
+    } catch (error) {
+      console.error('Failed to load HSN:', error);
+    }
+  };
+
+  const refreshRunningOrders = async () => {
+    try {
+      const allOrders = await apiService.getOrders();
+      const active = allOrders.filter((o: Order) => o.status === 'Open');
+      setRunningOrders(active);
+    } catch (error) {
+      console.error('Failed to load orders:', error);
+    }
+  };
+
+  const loadExistingOrder = async (tableCode: string) => {
+    try {
+      const existingOrders = await apiService.getOrders();
+      const existingOrder = existingOrders.find(
+        (o: Order) => o.tableCode === tableCode && o.status === 'Open'
+      );
+      if (existingOrder) {
+        setCurrentOrder(existingOrder);
+      }
+    } catch (error) {
+      console.error('Failed to load existing order:', error);
+    }
   };
 
   useEffect(() => {
