@@ -12,7 +12,7 @@ import {
   HSNMaster
 } from '../types';
 import ThermalPrintPreview from './ThermalPrintPreview';
-import { apiService } from '../api';
+import { hybridStorage } from '../hybridStorage';
 
 interface BillingScreenProps {
   items: ItemMaster[];
