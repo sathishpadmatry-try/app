@@ -97,11 +97,15 @@ const App: React.FC = () => {
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-white mx-auto mb-4"></div>
           <p className="text-white text-xl font-bold">Loading BharatPOS...</p>
-          <p className="text-indigo-200 text-sm mt-2">Connecting to database</p>
+          <p className="text-indigo-200 text-sm mt-2">
+            {isOnline ? '🌐 Online - Syncing with server' : '📡 Offline - Using local data'}
+          </p>
         </div>
       </div>
     );
   }
+
+  const pendingCount = syncManager.getPendingCount();
 
   return (
     <div className="flex h-screen bg-gray-100 overflow-hidden">
@@ -109,6 +113,15 @@ const App: React.FC = () => {
       
       <div className="flex-1 flex flex-col min-w-0">
         <Header user={currentUser} onLogout={handleLogout} company={company} />
+        
+        {/* Online/Offline Indicator */}
+        <div className={`px-4 py-2 text-xs font-bold ${isOnline ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+          {isOnline ? (
+            <span>🌐 Online {pendingCount > 0 && `- ${pendingCount} pending sync`}</span>
+          ) : (
+            <span>📡 Offline Mode - Changes will sync when online</span>
+          )}
+        </div>
         
         <main className="flex-1 overflow-y-auto p-4 md:p-6">
           {activeTab === 'billing' && (
@@ -120,12 +133,11 @@ const App: React.FC = () => {
               kitchens={kitchens}
               onOrderSave={async (order) => {
                 try {
-                  await apiService.saveOrder(order);
-                  const updatedOrders = await apiService.getOrders();
+                  await hybridStorage.saveOrder(order);
+                  const updatedOrders = await hybridStorage.getOrders();
                   setOrders(updatedOrders);
                 } catch (error) {
                   console.error('Failed to save order:', error);
-                  alert('Failed to save order. Please try again.');
                 }
               }}
               company={company}
