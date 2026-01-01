@@ -58,6 +58,7 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     if (activeSubTab === 'hsn') initial = { ...initial, code: getNextCode(getTargetList(hsnList)), hsnNumber: '', gstValue: 5 };
     if (activeSubTab === 'waiters') initial = { ...initial, code: getNextCode(getTargetList(waiters)), name: '', phone: '' };
     if (activeSubTab === 'captains') initial = { ...initial, code: getNextCode(getTargetList(captains)), name: '', phone: '', username: '', password: '' };
+    if (activeSubTab === 'users') initial = { ...initial, code: getNextCode(getTargetList(users)), name: '', username: '', password: '', role: UserRole.CASHIER };
     if (activeSubTab === 'tables') initial = { ...initial, code: getNextCode(getTargetList(tables)), name: '', modeCode: modes[0]?.code || '1' };
     
     if (activeSubTab === 'kitchens') initial = { ...initial, code: getNextCode(getTargetList(kitchens)), name: '', printerIp: '', printKOT: true, printBill: false };
