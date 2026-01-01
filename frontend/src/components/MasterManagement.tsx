@@ -174,28 +174,77 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
       }
       
       resetForm(nextList);
+      alert("Record Saved Successfully!");
     } catch (error) {
       console.error('Failed to save data:', error);
       alert('Failed to save. Please try again.');
     }
   };
-    alert("Record Saved Successfully!");
-    resetForm(nextList); 
-  };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!editingId) return;
     if (!confirm("Are you sure you want to delete this record?")) return;
 
-    if (activeSubTab === 'modes') { const next = modes.filter(m => m.code !== editingId); setModes(next); MockDB.saveModes(next); resetForm(next); }
-    else if (activeSubTab === 'groups') { const next = groups.filter(g => g.code !== editingId); setGroups(next); MockDB.saveGroups(next); resetForm(next); }
-    else if (activeSubTab === 'hsn') { const next = hsnList.filter(h => h.code !== editingId); setHsnList(next); MockDB.saveHSN(next); resetForm(next); }
-    else if (activeSubTab === 'waiters') { const next = waiters.filter(w => w.code !== editingId); setWaiters(next); MockDB.saveWaiters(next); resetForm(next); }
-    else if (activeSubTab === 'captains') { const next = captains.filter(c => c.code !== editingId); setCaptains(next); MockDB.saveCaptains(next); resetForm(next); }
-    else if (activeSubTab === 'users') { const next = users.filter(u => u.code !== editingId); setUsers(next); MockDB.saveUsers(next); resetForm(next); }
-    else if (activeSubTab === 'tables') { const next = tables.filter(t => t.code !== editingId); setTables(next); MockDB.saveTables(next); resetForm(next); }
-    else if (activeSubTab === 'kitchens') { const next = kitchens.filter(k => k.code !== editingId); setKitchens(next); MockDB.saveKitchens(next); resetForm(next); }
-    else if (activeSubTab === 'items') { const next = items.filter(i => i.code !== editingId); setItems(next); MockDB.saveItems(next); resetForm(next); }
+    try {
+      if (activeSubTab === 'modes') { 
+        const next = modes.filter(m => m.code !== editingId); 
+        setModes(next); 
+        await apiService.saveModes(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'groups') { 
+        const next = groups.filter(g => g.code !== editingId); 
+        setGroups(next); 
+        await apiService.saveGroups(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'hsn') { 
+        const next = hsnList.filter(h => h.code !== editingId); 
+        setHsnList(next); 
+        await apiService.saveHSN(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'waiters') { 
+        const next = waiters.filter(w => w.code !== editingId); 
+        setWaiters(next); 
+        await apiService.saveWaiters(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'captains') { 
+        const next = captains.filter(c => c.code !== editingId); 
+        setCaptains(next); 
+        await apiService.saveCaptains(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'users') { 
+        const next = users.filter(u => u.code !== editingId); 
+        setUsers(next); 
+        await apiService.saveUsers(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'tables') { 
+        const next = tables.filter(t => t.code !== editingId); 
+        setTables(next); 
+        await apiService.saveTables(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'kitchens') { 
+        const next = kitchens.filter(k => k.code !== editingId); 
+        setKitchens(next); 
+        await apiService.saveKitchens(next); 
+        resetForm(next); 
+      }
+      else if (activeSubTab === 'items') { 
+        const next = items.filter(i => i.code !== editingId); 
+        setItems(next); 
+        await apiService.saveItems(next); 
+        resetForm(next); 
+      }
+      alert("Record Deleted Successfully!");
+    } catch (error) {
+      console.error('Failed to delete:', error);
+      alert('Failed to delete. Please try again.');
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
