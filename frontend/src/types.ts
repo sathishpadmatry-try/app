@@ -79,6 +79,15 @@ export interface CaptainMaster {
   status: boolean;
 }
 
+export interface UserMaster {
+  code: string;
+  name: string;
+  username: string;
+  password: string;
+  role: UserRole;
+  status: boolean;
+}
+
 export interface OrderItem {
   id: string;
   itemCode: string;
