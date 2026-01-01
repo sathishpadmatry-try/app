@@ -57,7 +57,7 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
 
   const loadHSN = async () => {
     try {
-      const hsn = await apiService.getHSN();
+      const hsn = await hybridStorage.getHSN();
       setHsnList(hsn);
     } catch (error) {
       console.error('Failed to load HSN:', error);
@@ -66,7 +66,7 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
 
   const refreshRunningOrders = async () => {
     try {
-      const allOrders = await apiService.getOrders();
+      const allOrders = await hybridStorage.getOrders();
       const active = allOrders.filter((o: Order) => o.status === 'Open');
       setRunningOrders(active);
     } catch (error) {
@@ -76,7 +76,7 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
 
   const loadExistingOrder = async (tableCode: string) => {
     try {
-      const existingOrders = await apiService.getOrders();
+      const existingOrders = await hybridStorage.getOrders();
       const existingOrder = existingOrders.find(
         (o: Order) => o.tableCode === tableCode && o.status === 'Open'
       );
