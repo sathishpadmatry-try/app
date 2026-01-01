@@ -186,6 +186,7 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     if (activeSubTab === 'tables') return tables;
     if (activeSubTab === 'waiters') return waiters;
     if (activeSubTab === 'captains') return captains;
+    if (activeSubTab === 'users') return users;
     if (activeSubTab === 'kitchens') return kitchens;
     if (activeSubTab === 'modes') return modes;
     return [];
