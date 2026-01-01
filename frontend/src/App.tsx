@@ -102,9 +102,15 @@ const App: React.FC = () => {
               waiters={waiters} 
               modes={modes}
               kitchens={kitchens}
-              onOrderSave={(order) => {
-                MockDB.saveOrder(order);
-                setOrders(MockDB.getOrders());
+              onOrderSave={async (order) => {
+                try {
+                  await apiService.saveOrder(order);
+                  const updatedOrders = await apiService.getOrders();
+                  setOrders(updatedOrders);
+                } catch (error) {
+                  console.error('Failed to save order:', error);
+                  alert('Failed to save order. Please try again.');
+                }
               }}
               company={company}
             />
