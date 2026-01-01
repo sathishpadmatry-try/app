@@ -104,15 +104,15 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
     const loadOrder = async () => {
       const table = tables.find(t => t.code === selectedTableCode);
       try {
-        const existingOrders = await apiService.getOrders();
+        const existingOrders = await hybridStorage.getOrders();
         const activeOrder = existingOrders.find((o: Order) => o.tableCode === selectedTableCode && o.status === 'Open');
 
         if (activeOrder) {
           setCurrentOrder(activeOrder);
           setSelectedWaiterCode(activeOrder.waiterCode);
         } else {
-          const nextBillNo = await apiService.getNextBillNo();
-          const nextDailyNo = await apiService.getNextDailyNo();
+          const nextBillNo = await hybridStorage.getNextBillNo();
+          const nextDailyNo = await hybridStorage.getNextDailyNo();
           setCurrentOrder({
             id: `ORD-${Date.now()}`,
             billNo: nextBillNo,
@@ -131,7 +131,6 @@ const BillingScreen: React.FC<BillingScreenProps> = ({
         }
       } catch (error) {
         console.error('Failed to load order:', error);
-        alert('Failed to load order data');
       }
     };
     
