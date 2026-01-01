@@ -83,6 +83,10 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
   const handleSave = () => {
     if (!formData.name && activeSubTab !== 'company' && activeSubTab !== 'hsn') return alert("Name is required");
     if (activeSubTab === 'hsn' && !formData.hsnNumber) return alert("HSN Number is required");
+    if (activeSubTab === 'users') {
+      if (!formData.username) return alert("Username is required");
+      if (!formData.password) return alert("Password is required");
+    }
 
     let listToCheck: any[] = [];
     if (activeSubTab === 'modes') listToCheck = modes;
@@ -93,6 +97,7 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     else if (activeSubTab === 'kitchens') listToCheck = kitchens;
     else if (activeSubTab === 'items') listToCheck = items;
     else if (activeSubTab === 'hsn') listToCheck = hsnList;
+    else if (activeSubTab === 'users') listToCheck = users;
 
     if (activeSubTab !== 'company' && checkDuplicate(formData.code, listToCheck)) {
       alert(`CODE [${formData.code}] ALREADY EXISTS! Please use a unique code.`);
@@ -116,6 +121,9 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
     } else if (activeSubTab === 'captains') {
       nextList = editingId ? captains.map(c => c.code === editingId ? formData : c) : [...captains, formData];
       setCaptains(nextList); MockDB.saveCaptains(nextList);
+    } else if (activeSubTab === 'users') {
+      nextList = editingId ? users.map(u => u.code === editingId ? formData : u) : [...users, formData];
+      setUsers(nextList); MockDB.saveUsers(nextList);
     } else if (activeSubTab === 'tables') {
       nextList = editingId ? tables.map(t => t.code === editingId ? formData : t) : [...tables, formData];
       setTables(nextList); MockDB.saveTables(nextList);
