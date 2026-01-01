@@ -1,19 +1,30 @@
 
 import React, { useState } from 'react';
 import { UserRole } from '../types';
+import { MockDB } from '../db';
 
 interface LoginProps {
   onLogin: (user: { name: string; role: UserRole }) => void;
 }
 
 const Login: React.FC<LoginProps> = ({ onLogin }) => {
-  const [role, setRole] = useState<UserRole>(UserRole.ADMIN);
-  const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name) return alert('Please enter your name');
-    onLogin({ name, role });
+    if (!username) return alert('Please enter username');
+    if (!password) return alert('Please enter password');
+    
+    // Authenticate user
+    const users = MockDB.getUsers();
+    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password && u.status);
+    
+    if (user) {
+      onLogin({ name: user.name, role: user.role });
+    } else {
+      alert('Invalid username or password!');
+    }
   };
 
   return (
@@ -29,35 +40,28 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
             <input 
               type="text" 
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition"
-              placeholder="Enter name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition uppercase"
+              placeholder="Enter username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
+              autoFocus
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Select Role</label>
-            <div className="grid grid-cols-2 gap-3">
-              {Object.values(UserRole).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setRole(r)}
-                  className={`px-4 py-2 text-sm rounded-lg border transition ${
-                    role === r 
-                      ? 'bg-indigo-600 text-white border-indigo-600 font-semibold' 
-                      : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-400'
-                  }`}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input 
+              type="password" 
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition"
+              placeholder="Enter password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
           </div>
 
           <button 
@@ -68,8 +72,9 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
           </button>
         </form>
 
-        <div className="mt-8 text-center text-xs text-gray-400">
-          Powered by Gemini AI Engine
+        <div className="mt-8 text-center">
+          <p className="text-xs text-gray-400 mb-2">Default Login:</p>
+          <p className="text-xs text-gray-600 font-mono">admin / nssoft</p>
         </div>
       </div>
     </div>
