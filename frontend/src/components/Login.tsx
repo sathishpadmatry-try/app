@@ -71,11 +71,6 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             Access System
           </button>
         </form>
-
-        <div className="mt-8 text-center">
-          <p className="text-xs text-gray-400 mb-2">Default Login:</p>
-          <p className="text-xs text-gray-600 font-mono">admin / nssoft</p>
-        </div>
       </div>
     </div>
   );
