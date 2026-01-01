@@ -11,7 +11,7 @@ import {
   ModeMaster,
   GroupMaster
 } from './types';
-import { MockDB } from './db';
+import { apiService } from './api';
 import BillingScreen from './components/BillingScreen';
 import MasterManagement from './components/MasterManagement';
 import ReportsDashboard from './components/ReportsDashboard';
@@ -22,13 +22,37 @@ import Login from './components/Login';
 const App: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<{ name: string; role: UserRole } | null>(null);
   const [activeTab, setActiveTab] = useState<'billing' | 'masters' | 'reports'>('billing');
-  const [company, setCompany] = useState<CompanyMaster>(MockDB.getCompany());
-  const [items, setItems] = useState<ItemMaster[]>(MockDB.getItems());
-  const [tables, setTables] = useState<TableMaster[]>(MockDB.getTables());
-  const [waiters, setWaiters] = useState<WaiterMaster[]>(MockDB.getWaiters());
-  const [kitchens, setKitchens] = useState<KitchenMaster[]>(MockDB.getKitchens());
-  const [modes, setModes] = useState<ModeMaster[]>(MockDB.getModes());
-  const [orders, setOrders] = useState<Order[]>(MockDB.getOrders());
+  const [company, setCompany] = useState<CompanyMaster | null>(null);
+  const [items, setItems] = useState<ItemMaster[]>([]);
+  const [tables, setTables] = useState<TableMaster[]>([]);
+  const [waiters, setWaiters] = useState<WaiterMaster[]>([]);
+  const [kitchens, setKitchens] = useState<KitchenMaster[]>([]);
+  const [modes, setModes] = useState<ModeMaster[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Load all data from API on startup
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        const data = await apiService.getAllData();
+        setCompany(data.company);
+        setItems(data.items);
+        setTables(data.tables);
+        setWaiters(data.waiters);
+        setKitchens(data.kitchens);
+        setModes(data.modes);
+        setOrders(data.orders);
+      } catch (error) {
+        console.error('Failed to load data:', error);
+        alert('Failed to connect to server. Please check your connection.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, []);
 
   useEffect(() => {
     const storedUser = localStorage.getItem('pos_user');
