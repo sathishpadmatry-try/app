@@ -552,6 +552,11 @@ const MasterManagement: React.FC<MasterManagementProps> = ({
                        <div className="col-span-4 p-2 border-r uppercase text-blue-900">{groups.find(g => g.code === item.groupCode)?.name || '---'}</div>
                     ) : activeSubTab === 'hsn' ? (
                         <div className="col-span-4 p-2 border-r uppercase text-blue-900">{item.gstValue}%</div>
+                    ) : activeSubTab === 'users' ? (
+                       <div className="col-span-4 p-2 border-r uppercase text-blue-900">
+                         <span className="font-black text-indigo-700">{item.username}</span>
+                         <span className="text-[9px] text-gray-500 ml-2">({item.role})</span>
+                       </div>
                     ) : activeSubTab === 'waiters' || activeSubTab === 'captains' ? (
                        <div className="col-span-4 p-2 border-r uppercase text-blue-900">{item.phone || '---'}</div>
                     ) : activeSubTab === 'tables' ? (
